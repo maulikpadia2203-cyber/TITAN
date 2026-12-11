@@ -8,6 +8,7 @@ import {
   DIAL_OPTIONS,
   PRICE_RANGES,
   STRAP_OPTIONS,
+  STYLE_OPTIONS,
   WATCH_CATEGORIES,
   WATCH_PRODUCTS,
 } from "@/data/watches";
@@ -23,6 +24,7 @@ function CollectionsContent() {
   const [category, setCategory] = useState<string>(initialCat);
   const [priceLabel, setPriceLabel] = useState<string>("All Budgets");
   const [gender, setGender] = useState<string>("All");
+  const [stylePref, setStylePref] = useState<string>("All");
   const [strap, setStrap] = useState<string>("All");
   const [dial, setDial] = useState<string>("All");
   const [sortBy, setSortBy] = useState<string>("featured");
@@ -40,6 +42,7 @@ function CollectionsContent() {
     const list = WATCH_PRODUCTS.filter((w) => {
       if (category !== "All" && w.category !== category) return false;
       if (gender !== "All" && w.gender !== gender) return false;
+      if (stylePref !== "All" && w.style !== stylePref) return false;
       if (strap !== "All" && w.strapType !== strap) return false;
       if (dial !== "All" && w.dialColour !== dial) return false;
       if (w.priceInr < priceObj.min || w.priceInr > priceObj.max) return false;
@@ -62,13 +65,14 @@ function CollectionsContent() {
       return [...list].sort((a, b) => a.name.localeCompare(b.name));
     }
     return list;
-  }, [category, priceLabel, gender, strap, dial, search, sortBy]);
+  }, [category, priceLabel, gender, stylePref, strap, dial, search, sortBy]);
 
   const resetFilters = () => {
     setSearch("");
     setCategory("All");
     setPriceLabel("All Budgets");
     setGender("All");
+    setStylePref("All");
     setStrap("All");
     setDial("All");
     setSortBy("featured");
@@ -147,7 +151,7 @@ function CollectionsContent() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-4 border-t border-gold/15">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 pt-4 border-t border-gold/15">
             <div>
               <label className="block text-[10px] tracking-[0.18em] text-gold uppercase mb-1.5">
                 Category
@@ -194,6 +198,23 @@ function CollectionsContent() {
                 {["All", "Men", "Women", "Unisex"].map((g) => (
                   <option key={g} value={g}>
                     {g}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-[10px] tracking-[0.18em] text-gold uppercase mb-1.5">
+                Style
+              </label>
+              <select
+                value={stylePref}
+                onChange={(e) => setStylePref(e.target.value)}
+                className="w-full border border-gold/25 bg-navy-deep px-3 py-2 text-xs text-ivory focus:border-gold focus:outline-none"
+              >
+                {STYLE_OPTIONS.map((st) => (
+                  <option key={st} value={st}>
+                    {st}
                   </option>
                 ))}
               </select>

@@ -324,6 +324,15 @@ export const WATCH_CATEGORIES = [
 
 export const STRAP_OPTIONS = ["All", "Leather", "Stainless Steel", "Mesh", "Ceramic & Steel"] as const;
 
+export const STYLE_OPTIONS = [
+  "All",
+  "Classic",
+  "Minimalist",
+  "Corporate",
+  "Luxury",
+  "Contemporary",
+] as const;
+
 export const DIAL_OPTIONS = [
   "All",
   "Midnight Navy",

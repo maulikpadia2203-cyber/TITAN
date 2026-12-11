@@ -17,11 +17,22 @@ import { WATCH_CATEGORIES, WATCH_PRODUCTS } from "@/data/watches";
 import { GIFTING_CATEGORIES, SAMPLE_UGC_POSTS } from "@/data/campaign";
 import { ProductCard } from "@/components/ProductCard";
 import { MilestoneTimeline } from "@/components/MilestoneTimeline";
-import { Reveal } from "@/components/MotionPrimitives";
+import { MagneticHover, Reveal } from "@/components/MotionPrimitives";
 
 export default function HomePage() {
   const shouldReduce = useReducedMotion();
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [showStoryForm, setShowStoryForm] = useState(false);
+  const [storyHandle, setStoryHandle] = useState("");
+  const [storyCity, setStoryCity] = useState("Ahmedabad");
+  const [storyMilestone, setStoryMilestone] = useState("First Salary Upgrade");
+  const [storyText, setStoryText] = useState("");
+  const [customStory, setCustomStory] = useState<{
+    handle: string;
+    city: string;
+    milestone: string;
+    caption: string;
+  } | null>(null);
   const { scrollY } = useScroll();
   const heroParallax = useTransform(scrollY, [0, 700], [0, shouldReduce ? 0 : 90]);
 
@@ -104,20 +115,24 @@ export default function HomePage() {
               transition={{ duration: 0.8, delay: 0.42 }}
               className="mt-10 flex flex-wrap items-center gap-4"
             >
-              <Link
-                href="/find-your-watch"
-                className="group inline-flex items-center gap-3 bg-gold px-7 py-4 text-xs font-semibold tracking-[0.2em] uppercase text-navy transition-all duration-300 hover:bg-gold-light hover:shadow-[0_0_30px_rgba(212,180,120,0.35)]"
-              >
-                Explore Your Next Titan
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
+              <MagneticHover>
+                <Link
+                  href="/find-your-watch"
+                  className="group inline-flex items-center gap-3 bg-gold px-7 py-4 text-xs font-semibold tracking-[0.2em] uppercase text-navy transition-all duration-300 hover:bg-gold-light hover:shadow-[0_0_30px_rgba(212,180,120,0.35)]"
+                >
+                  Explore Your Next Titan
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </MagneticHover>
 
-              <Link
-                href="/campaign"
-                className="inline-flex items-center gap-3 border border-gold/50 bg-navy/50 px-7 py-4 text-xs font-medium tracking-[0.2em] uppercase text-ivory backdrop-blur-md transition-colors hover:border-gold hover:text-gold"
-              >
-                Discover Your Journey
-              </Link>
+              <MagneticHover>
+                <Link
+                  href="/campaign"
+                  className="inline-flex items-center gap-3 border border-gold/50 bg-navy/50 px-7 py-4 text-xs font-medium tracking-[0.2em] uppercase text-ivory backdrop-blur-md transition-colors hover:border-gold hover:text-gold"
+                >
+                  Discover Your Journey
+                </Link>
+              </MagneticHover>
             </motion.div>
           </div>
         </div>
@@ -477,16 +492,124 @@ export default function HomePage() {
                 actual customer testimonials.
               </p>
             </div>
-            <Link
-              href="/campaign"
-              className="inline-flex items-center gap-2 border border-gold/40 px-5 py-3 text-xs tracking-[0.18em] uppercase text-gold hover:bg-gold hover:text-navy transition-colors shrink-0"
-            >
-              <Instagram className="h-3.5 w-3.5" />
-              View Storyboard & Reels
-            </Link>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowStoryForm((s) => !s)}
+                className="inline-flex items-center gap-2 bg-gold px-5 py-3 text-xs font-semibold tracking-[0.16em] uppercase text-navy hover:bg-gold-light transition-colors"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                {showStoryForm ? "Close Story Preview" : "Share Your Milestone Story"}
+              </button>
+              <Link
+                href="/campaign"
+                className="inline-flex items-center gap-2 border border-gold/40 px-5 py-3 text-xs tracking-[0.18em] uppercase text-gold hover:bg-gold hover:text-navy transition-colors"
+              >
+                <Instagram className="h-3.5 w-3.5" />
+                View Storyboard & Reels
+              </Link>
+            </div>
           </Reveal>
 
+          {showStoryForm && (
+            <div className="mb-10 border border-gold/35 bg-navy-light/55 p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs tracking-[0.2em] text-gold uppercase">
+                  Conceptual Milestone Story Preview (Local Only — Not Published Externally)
+                </p>
+              </div>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!storyText.trim()) return;
+                  setCustomStory({
+                    handle: storyHandle.trim() || "@your_upgrade_story",
+                    city: storyCity.trim() || "India",
+                    milestone: storyMilestone,
+                    caption: storyText.trim(),
+                  });
+                }}
+                className="grid grid-cols-1 md:grid-cols-12 gap-3"
+              >
+                <input
+                  type="text"
+                  value={storyHandle}
+                  onChange={(e) => setStoryHandle(e.target.value)}
+                  placeholder="Your handle or name (e.g. @aarav_ahmedabad)"
+                  className="md:col-span-3 border border-gold/30 bg-navy-deep px-3 py-2 text-xs text-ivory placeholder:text-silver/55 focus:border-gold focus:outline-none"
+                />
+                <input
+                  type="text"
+                  value={storyCity}
+                  onChange={(e) => setStoryCity(e.target.value)}
+                  placeholder="City"
+                  className="md:col-span-2 border border-gold/30 bg-navy-deep px-3 py-2 text-xs text-ivory placeholder:text-silver/55 focus:border-gold focus:outline-none"
+                />
+                <select
+                  value={storyMilestone}
+                  onChange={(e) => setStoryMilestone(e.target.value)}
+                  className="md:col-span-3 border border-gold/30 bg-navy-deep px-3 py-2 text-xs text-ivory focus:border-gold focus:outline-none"
+                >
+                  <option value="First Interview">First Interview</option>
+                  <option value="First Job">First Job</option>
+                  <option value="First Salary Upgrade">First Salary Upgrade</option>
+                  <option value="Promotion Milestone">Promotion Milestone</option>
+                  <option value="Gifting Parents">Gifting Parents</option>
+                </select>
+                <input
+                  type="text"
+                  value={storyText}
+                  onChange={(e) => setStoryText(e.target.value)}
+                  placeholder="Share your watch upgrade story..."
+                  maxLength={140}
+                  className="md:col-span-4 border border-gold/30 bg-navy-deep px-3 py-2 text-xs text-ivory placeholder:text-silver/55 focus:border-gold focus:outline-none"
+                />
+                <div className="md:col-span-12 flex justify-end">
+                  <button
+                    type="submit"
+                    className="bg-gold px-5 py-2 text-xs font-semibold tracking-[0.16em] uppercase text-navy hover:bg-gold-light"
+                  >
+                    Preview Story Card
+                  </button>
+                </div>
+              </form>
+            </div>
+          )}
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {customStory && (
+              <div className="flex flex-col border-2 border-gold bg-navy-light/75 overflow-hidden">
+                <div className="px-4 py-3 flex items-center justify-between border-b border-gold/25">
+                  <div>
+                    <p className="text-xs font-medium text-gold">{customStory.handle}</p>
+                    <p className="text-[10px] text-silver/80">{customStory.city}</p>
+                  </div>
+                  <span className="text-[9px] tracking-[0.15em] uppercase bg-gold text-navy px-2 py-0.5 font-semibold">
+                    Your Preview
+                  </span>
+                </div>
+                <div className="aspect-square overflow-hidden bg-navy-deep">
+                  <img
+                    src="/images/hero-watch.jpg"
+                    alt="Your conceptual milestone upgrade story"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="p-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <p className="text-[10px] tracking-[0.18em] text-gold uppercase">
+                      {customStory.milestone}
+                    </p>
+                    <p className="mt-2 text-xs leading-relaxed text-ivory">
+                      {customStory.caption}
+                    </p>
+                  </div>
+                  <p className="mt-3 pt-2 border-t border-gold/15 text-[10px] text-silver/80">
+                    #TheUpgradeEdit #YourNextTitan · Local Preview
+                  </p>
+                </div>
+              </div>
+            )}
             {SAMPLE_UGC_POSTS.map((post) => (
               <div
                 key={post.id}
@@ -550,19 +673,23 @@ export default function HomePage() {
               try-on at a Titan boutique in your city.
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-              <Link
-                href="/collections"
-                className="inline-flex items-center gap-2 bg-gold px-8 py-4 text-xs font-semibold tracking-[0.2em] uppercase text-navy hover:bg-gold-light transition-colors"
-              >
-                Explore Collections <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/store-visit"
-                className="inline-flex items-center gap-2 border border-gold text-ivory px-8 py-4 text-xs font-medium tracking-[0.2em] uppercase hover:bg-gold hover:text-navy transition-colors"
-              >
-                <Calendar className="h-4 w-4" />
-                Book a Store Visit
-              </Link>
+              <MagneticHover>
+                <Link
+                  href="/collections"
+                  className="inline-flex items-center gap-2 bg-gold px-8 py-4 text-xs font-semibold tracking-[0.2em] uppercase text-navy hover:bg-gold-light transition-colors"
+                >
+                  Explore Collections <ArrowRight className="h-4 w-4" />
+                </Link>
+              </MagneticHover>
+              <MagneticHover>
+                <Link
+                  href="/store-visit"
+                  className="inline-flex items-center gap-2 border border-gold text-ivory px-8 py-4 text-xs font-medium tracking-[0.2em] uppercase hover:bg-gold hover:text-navy transition-colors"
+                >
+                  <Calendar className="h-4 w-4" />
+                  Book a Store Visit
+                </Link>
+              </MagneticHover>
             </div>
           </Reveal>
         </div>
