@@ -79,7 +79,10 @@ export function Navbar() {
           </span>
           <div className="flex items-center gap-4">
             <Link href="/craftsmanship" className="hover:text-gold transition-colors">
-              Craftsmanship
+              Behind the Dial
+            </Link>
+            <Link href="/social-hub" className="hover:text-gold transition-colors">
+              Social Hub
             </Link>
             <Link href="/about" className="hover:text-gold transition-colors">
               Academic Project
@@ -188,7 +191,8 @@ export function Navbar() {
               <div className="flex flex-col px-6 py-6 space-y-4">
                 {[
                   ...NAV_LINKS,
-                  { href: "/craftsmanship", label: "Craftsmanship & Heritage" },
+                  { href: "/craftsmanship", label: "Behind the Dial" },
+                  { href: "/social-hub", label: "Social Campaign Hub" },
                   { href: "/wishlist", label: "Wishlist & Compare" },
                   { href: "/analytics", label: "Campaign Analytics" },
                   { href: "/about", label: "About Academic Project" },

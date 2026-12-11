@@ -8,6 +8,7 @@ export const QUIZ_QUESTIONS = [
     question: "What milestone are you celebrating?",
     helper: "Every chapter carries a different emotional weight and wrist presence.",
     options: [
+      "Graduation",
       "First Job",
       "First Salary",
       "Promotion",
@@ -19,7 +20,7 @@ export const QUIZ_QUESTIONS = [
   {
     id: "currentWatch",
     step: 2,
-    question: "Which watch do you currently own?",
+    question: "Which watch brand do you currently own?",
     helper: "Helps calibrate the step-up in refinement and silhouette.",
     options: ["Fastrack", "Sonata", "Titan", "Another Brand", "First Watch"],
   },
@@ -45,21 +46,18 @@ export const QUIZ_QUESTIONS = [
   {
     id: "strap",
     step: 5,
-    question: "What is your preferred strap?",
+    question: "Which strap material do you prefer?",
     helper: "Comfort on the wrist matters as much as dial design.",
     options: ["Leather", "Stainless Steel", "Mesh", "No Preference"],
   },
   {
-    id: "purpose",
+    id: "buyingFor",
     step: 6,
-    question: "What is your primary purpose?",
-    helper: "Tells us where your watch will live most days of the week.",
+    question: "Are you purchasing for yourself or gifting?",
+    helper: "Determines whether we prioritise personal daily wear or celebratory presentation.",
     options: [
-      "Office Wear",
-      "Everyday Wear",
-      "Special Occasions",
-      "Gifting",
-      "Premium Lifestyle",
+      "For Myself — Personal Upgrade",
+      "Gifting — Celebrating Someone's Milestone",
     ],
   },
 ] as const;
@@ -109,6 +107,8 @@ function getUpgradeAngle(currentWatch: string, watch: WatchProduct): string {
 }
 
 export function scoreWatchRecommendations(answers: QuizAnswers): QuizRecommendation[] {
+  const isGifting = answers.buyingFor.toLowerCase().includes("gifting");
+
   const scored = WATCH_PRODUCTS.map((watch) => {
     let score = 0;
 
@@ -159,15 +159,23 @@ export function scoreWatchRecommendations(answers: QuizAnswers): QuizRecommendat
       score += 3;
     }
 
-    // 5. Primary purpose (up to 14 pts)
-    const purposeMatch = watch.purposes.some(
-      (p) => p.toLowerCase() === answers.purpose.toLowerCase()
-    );
-    score += purposeMatch ? 14 : 4;
+    // 5. Personal upgrade vs Gifting intent (up to 14 pts)
+    if (isGifting) {
+      const giftFriendly =
+        watch.purposes.includes("Gifting") || watch.purposes.includes("Special Occasions");
+      score += giftFriendly ? 14 : 6;
+    } else {
+      const selfWearFriendly =
+        watch.purposes.includes("Office Wear") ||
+        watch.purposes.includes("Everyday Wear") ||
+        watch.purposes.includes("Premium Lifestyle");
+      score += selfWearFriendly ? 14 : 6;
+    }
 
     const normalizedScore = Math.min(98, Math.max(54, Math.round(score)));
+    const intentLabel = isGifting ? "milestone gifting presentation" : "personal everyday & career wear";
 
-    const summaryReason = `${getUpgradeAngle(answers.currentWatch, watch)} Ideal for ${answers.purpose.toLowerCase()} and ${answers.milestone.toLowerCase()} celebrations.`;
+    const summaryReason = `${getUpgradeAngle(answers.currentWatch, watch)} Ideal for ${intentLabel} on ${answers.milestone.toLowerCase()}.`;
 
     return {
       watch,

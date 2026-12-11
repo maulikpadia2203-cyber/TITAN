@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
+import { useReducedMotion } from "framer-motion";
 import { Eye, GitCompare, Heart, ArrowUpRight } from "lucide-react";
 import { WatchProduct } from "@/types";
 import { useApp } from "@/context/AppContext";
@@ -14,14 +15,36 @@ export function ProductCard({
   variant?: "dark" | "light";
 }) {
   const { wishlistIds, compareIds, toggleWishlist, toggleCompare, openQuickView } = useApp();
+  const shouldReduce = useReducedMotion();
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const isWishlisted = wishlistIds.includes(product.id);
   const isCompared = compareIds.includes(product.id);
 
   const isLight = variant === "light";
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (shouldReduce) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ rx: -y * 5, ry: x * 6 });
+  };
+
+  const handleMouseLeave = () => {
+    setTilt({ rx: 0, ry: 0 });
+  };
+
   return (
     <article
-      className={`group relative flex flex-col overflow-hidden border transition-all duration-500 ${
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        transform: shouldReduce
+          ? undefined
+          : `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+        transition: "transform 0.25s ease-out, border-color 0.3s ease, box-shadow 0.3s ease",
+      }}
+      className={`group relative flex flex-col overflow-hidden border will-change-transform ${
         isLight
           ? "border-charcoal/15 bg-white hover:border-gold hover:shadow-xl"
           : "border-gold/20 bg-navy-light/60 hover:border-gold/70 hover:bg-navy-light"

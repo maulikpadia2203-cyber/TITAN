@@ -77,7 +77,7 @@ function GiftingContent() {
           <p className="text-xs tracking-[0.24em] text-gold uppercase mb-4">
             Select a Gifting Occasion
           </p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
             {GIFTING_CATEGORIES.map((cat) => {
               const active = cat.id === activeCategory.id;
               return (

@@ -1,22 +1,22 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-
-export const metadata: Metadata = {
-  title: "About the Academic Project",
-  description:
-    "MBA Semester III DSMM Academic Campaign Prototype for Titan Company Limited — NICM Gandhinagar.",
-};
 import {
   ArrowRight,
   BarChart3,
   BookOpen,
-  FileWarning,
+  FileCheck2,
   GraduationCap,
   ShieldAlert,
   Users,
 } from "lucide-react";
-import { ACADEMIC_INFO } from "@/data/campaign";
+import { ACADEMIC_INFO, STRATEGIC_ALTERNATIVES } from "@/data/campaign";
+
+export const metadata: Metadata = {
+  title: "About the Academic Project",
+  description:
+    "MBA-II Semester III DSMM Academic Campaign Prototype grounded in Titan_DSMM_Revised_Report.docx — NICM Gandhinagar.",
+};
 
 export default function AboutAcademicPage() {
   return (
@@ -27,25 +27,31 @@ export default function AboutAcademicPage() {
           <div className="border border-gold bg-gold/10 p-4 flex items-start gap-3">
             <ShieldAlert className="h-5 w-5 text-gold shrink-0 mt-0.5" />
             <p className="text-xs sm:text-sm text-ivory leading-relaxed">
-              <strong>Academic Disclaimer:</strong> This website is an independent MBA
-              academic project and a conceptual digital marketing campaign prototype. It is
-              not affiliated with, endorsed by, or operated by Titan Company Limited.
+              <strong>Disclaimer:</strong> &ldquo;This website is an independent MBA
+              academic project and proposed digital marketing campaign. It is not an
+              official Titan website and is not affiliated with or endorsed by Titan
+              Company Limited.&rdquo;
             </p>
           </div>
 
           <div className="mt-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
               <p className="text-xs tracking-[0.26em] text-gold uppercase">
-                {ACADEMIC_INFO.subject} · Code {ACADEMIC_INFO.subjectCode}
+                {ACADEMIC_INFO.subject} · Subject Code {ACADEMIC_INFO.subjectCode}
               </p>
-              <h1 className="mt-2 font-serif text-4xl sm:text-5xl text-ivory">
+              <h1 className="mt-2 font-serif text-3xl sm:text-5xl text-ivory leading-tight">
                 About The Upgrade Edit Project
               </h1>
+              <p className="mt-3 text-xs tracking-[0.14em] text-gold-light uppercase">
+                Case Title: {ACADEMIC_INFO.reportTitle}
+              </p>
               <p className="mt-3 max-w-2xl text-sm text-silver leading-relaxed">
-                Developed for {ACADEMIC_INFO.programme} ({ACADEMIC_INFO.batch}) to
-                demonstrate how emotional lifecycle storytelling, personalised discovery,
-                and website-to-store journeys can convert existing Fastrack and Sonata
-                consumers into Titan analogue watch owners.
+                Prepared for {ACADEMIC_INFO.programme} ({ACADEMIC_INFO.batch}) ·
+                Submission Date: {ACADEMIC_INFO.submissionDate}. Grounded in{" "}
+                <span className="text-ivory font-medium">
+                  Titan_DSMM_Revised_Report.docx
+                </span>{" "}
+                covering April 2025 – November 2026.
               </p>
             </div>
 
@@ -65,7 +71,7 @@ export default function AboutAcademicPage() {
           <div className="border border-gold/25 bg-navy-light/45 p-6">
             <GraduationCap className="h-6 w-6 text-gold" />
             <h2 className="mt-4 text-xs tracking-[0.22em] text-gold uppercase">
-              Academic Institution
+              Institute Information
             </h2>
             <p className="mt-2 font-serif text-xl text-ivory leading-snug">
               {ACADEMIC_INFO.institute}
@@ -78,128 +84,153 @@ export default function AboutAcademicPage() {
           <div className="border border-gold/25 bg-navy-light/45 p-6">
             <BookOpen className="h-6 w-6 text-gold" />
             <h2 className="mt-4 text-xs tracking-[0.22em] text-gold uppercase">
-              Faculty Mentor
+              Faculty Information
             </h2>
             <p className="mt-2 font-serif text-2xl text-ivory">
-              {ACADEMIC_INFO.faculty}
+              Submitted to: {ACADEMIC_INFO.faculty}
             </p>
             <p className="mt-3 text-xs text-silver">
-              Subject: {ACADEMIC_INFO.subject} ({ACADEMIC_INFO.subjectCode})
+              {ACADEMIC_INFO.subject} ({ACADEMIC_INFO.subjectCode}) · Credit 3
             </p>
           </div>
 
           <div className="border border-gold/25 bg-navy-light/45 p-6">
             <Users className="h-6 w-6 text-gold" />
             <h2 className="mt-4 text-xs tracking-[0.22em] text-gold uppercase">
-              Project Team
+              Group Members
             </h2>
             <ul className="mt-2 space-y-1.5 font-serif text-xl text-ivory">
-              {ACADEMIC_INFO.members.map((m) => (
-                <li key={m}>{m}</li>
+              {ACADEMIC_INFO.members.map((m, idx) => (
+                <li key={m}>
+                  {idx + 1}. {m}
+                </li>
               ))}
             </ul>
           </div>
         </section>
 
-        {/* Strategy, Objectives & Methodology */}
+        {/* Research Objectives & Marketing Dilemma */}
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div className="border border-gold/25 bg-navy-deep p-7 space-y-4">
-            <h2 className="font-serif text-3xl text-ivory">
-              Campaign Objectives & Strategy
-            </h2>
+            <h2 className="font-serif text-3xl text-ivory">Research Objectives</h2>
             <ul className="space-y-3 text-sm text-silver leading-relaxed">
               <li>
-                <strong className="text-gold">1. Cross-Brand Upgrade Funnel:</strong>{" "}
-                Respect Fastrack and Sonata as college-era milestones while framing Titan
-                analogue watches as natural symbols of career evolution (ages 23–30).
+                <strong className="text-gold">1. Digital Media Evaluation:</strong>{" "}
+                Evaluate Titan&apos;s paid, owned, and earned digital ecosystem across
+                Tanishq, Titan Watches, Fastrack, Titan Eye+, SKINN, IRTH, and Taneira.
               </li>
               <li>
-                <strong className="text-gold">2. Milestone Gifting Activation:</strong>{" "}
-                Capture high-intent celebratory occasions—First Salary, Promotions,
-                Weddings, Anniversaries, and Convocations.
+                <strong className="text-gold">2. Campaign & Metric Audit:</strong>{" "}
+                Compare campaign objectives, creative execution, and publicly reported
+                outcomes while distinguishing verified facts from inferences.
               </li>
               <li>
-                <strong className="text-gold">3. Interactive Personalisation:</strong>{" "}
-                Reduce choice overload with a transparent 6-step local scoring engine
-                (&ldquo;Find Your Next Titan&rdquo;) and 3-watch side-by-side compare.
+                <strong className="text-gold">3. Segmentation & Gaps:</strong> Identify
+                buyer personas and competitive gaps (smartwatch contraction vs.
+                analogue premiumisation).
               </li>
               <li>
-                <strong className="text-gold">4. Website-to-Store (O2O) Bridge:</strong>{" "}
-                Drive digital leads into tactile wrist trials at flagship Titan World
-                stores across Indian metros.
+                <strong className="text-gold">4. Measurable Upgrade Pilot:</strong>{" "}
+                Evaluate three strategic alternatives and design a measurable 14-week
+                premium-watch upgrade pilot (&ldquo;The Upgrade Edit&rdquo;).
               </li>
             </ul>
           </div>
 
           <div className="border border-gold/25 bg-navy-deep p-7 space-y-4">
             <h2 className="font-serif text-3xl text-ivory">
-              Research Methodology & Scope
+              The Central Marketing Dilemma
             </h2>
-            <p className="text-sm text-silver leading-relaxed">
-              This prototype translates the DSMM campaign blueprint into a live
-              interactive full-stack Next.js application. Genuine brand heritage notes
-              (Titan&apos;s 1984 Tata–TIDCO origin, Hosur manufacturing hub, and Edge,
-              Raga, Maritime, Regalia, Karishma, and Mechanical collections) are paired
-              with clearly labelled illustrative product SKUs and planning estimates.
+            <p className="text-sm text-ivory/90 italic border-l-2 border-gold pl-4 py-1 leading-relaxed">
+              &ldquo;How can Titan convert the digital attention earned by youth-culture
+              brands such as Fastrack into premium-brand consideration for Titan watches,
+              with measurable returns, while its trust-led jewellery messaging and
+              smartwatch category face intensifying competition?&rdquo;
             </p>
             <p className="text-sm text-silver leading-relaxed">
-              No external paid APIs, live payment gateways, third-party ad trackers, or
-              real CRM databases are connected. Wishlist items, watch comparisons, UTM
-              parameters, demo store bookings, and interaction telemetry persist strictly
-              inside local browser storage.
+              While Titan crossed ₹78,089 crore standalone income (FY 2025–26) and grew
+              omni sales over 50% to ~₹15,000 crore, IDC reported a 17.6% drop in India
+              smartwatch shipments in 2025 and Counterpoint reported a 14% volume decline
+              for Titan smartwatches in Q4 2025. Meanwhile, analogue watches grew in the
+              early thirties percent in Q2 FY27—making the 23–30 Fastrack/Sonata upgrade
+              path Titan&apos;s highest-leverage watch opportunity.
             </p>
           </div>
         </section>
 
-        {/* Source Material Disclosure & Limitations */}
-        <section className="border border-gold/30 bg-ivory text-charcoal p-7 sm:p-9 space-y-5">
+        {/* Campaign Strategy Summary */}
+        <section className="border border-gold/25 bg-navy-light/40 p-7 space-y-5">
+          <h2 className="font-serif text-3xl text-ivory">
+            Recommended Campaign Strategy (Option A: Weighted Score 4.15 / 5)
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {STRATEGIC_ALTERNATIVES.map((alt) => (
+              <div
+                key={alt.option}
+                className={`border p-4 text-xs space-y-2 ${
+                  alt.recommended
+                    ? "border-gold bg-navy-deep"
+                    : "border-gold/20 bg-navy-deep/60"
+                }`}
+              >
+                <div className="flex justify-between items-center text-gold font-semibold">
+                  <span>{alt.option}</span>
+                  <span className="tabular-nums">{alt.weightedScore.toFixed(2)}</span>
+                </div>
+                <p className="text-silver">{alt.rationale}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Source Documents, References & Project Limitations */}
+        <section className="border border-gold/30 bg-ivory text-charcoal p-7 sm:p-9 space-y-6">
           <div className="flex items-start gap-3">
-            <FileWarning className="h-6 w-6 text-gold-dark shrink-0 mt-0.5" />
+            <FileCheck2 className="h-6 w-6 text-gold-dark shrink-0 mt-0.5" />
             <div>
               <h2 className="font-serif text-3xl text-navy">
-                Source References, Missing Workspace Files & Limitations
+                Source Documents, Key References & Project Limitations
               </h2>
               <p className="mt-2 text-sm text-charcoal/80 leading-relaxed">
-                In accordance with academic integrity guidelines, the following local
-                reference documents listed in the project brief were not present in the
-                development workspace:
+                This website directly implements the strategy, benchmarks, budget,
+                roadmap, and KPI framework from your uploaded MBA report and DSMM
+                guidelines:
               </p>
             </div>
           </div>
 
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            {ACADEMIC_INFO.missingSourceFiles.map((file) => (
+          <ul className="grid grid-cols-1 gap-2.5 text-xs">
+            {ACADEMIC_INFO.sourceDocumentsUsed.map((doc) => (
               <li
-                key={file}
+                key={doc}
                 className="border border-charcoal/15 bg-white px-4 py-3 font-medium text-navy"
               >
-                Missing from workspace: {file}
+                {doc}
               </li>
             ))}
           </ul>
 
+          <div className="border-t border-charcoal/15 pt-4">
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-gold-dark mb-3">
+              Key Research References Cited in Report
+            </h3>
+            <ul className="space-y-1.5 text-xs text-charcoal/85">
+              {ACADEMIC_INFO.keyReferences.map((ref) => (
+                <li key={ref}>• {ref}</li>
+              ))}
+            </ul>
+          </div>
+
           <div className="border-t border-charcoal/15 pt-4 text-xs text-charcoal/80 space-y-2 leading-relaxed">
             <p>
-              <strong>Campaign Limitations & Assumptions:</strong> Because those four
-              internal source documents were unavailable in the local workspace, all
-              strategic structure follows the Master Development Prompt specifications
-              combined with verified public Titan India collection context (
-              <a
-                href="https://www.titan.co.in"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline text-navy"
-              >
-                titan.co.in
-              </a>
-              ).
-            </p>
-            <p>
-              <strong>Non-Fabrication Commitment:</strong> Individual demonstration watch
-              prices, conceptual storyboard reels, UGC concept posts, ₹2.4 crore budget
-              splits, and funnel conversion targets are explicitly marked as{" "}
-              <em>Illustrative Demonstration Data</em> and do not represent official
-              Titan Company Limited sales, pricing, or media performance.
+              <strong>Project Limitations:</strong> Per Section 5.7 of{" "}
+              <em>Titan_DSMM_Revised_Report.docx</em>, the underlying study relies on
+              public desk-research sources (including brand-supplied press releases);
+              Titan does not publish platform-level digital budgets, CPCs, or SEO
+              scores; Appendix A live social/website audit counts remain pending group
+              fieldwork; and all ₹2.4 crore pilot budgets, demo product SKUs/prices, and
+              target KPIs are illustrative student assumptions—never actual Titan
+              company performance.
             </p>
           </div>
         </section>

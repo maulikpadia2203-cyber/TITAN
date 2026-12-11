@@ -17,17 +17,17 @@ export function MilestoneTimeline() {
 
   return (
     <div className="space-y-10">
-      {/* Watch Dial-Inspired Horizontal Stage Navigator */}
+      {/* Watch Dial-Inspired Horizontal 6-Stage Navigator */}
       <div className="relative">
-        <div className="hidden md:block absolute top-6 inset-x-8 h-px bg-gold/25" />
+        <div className="hidden lg:block absolute top-6 inset-x-8 h-px bg-gold/25" />
         <div
-          className="hidden md:block absolute top-6 left-8 h-px bg-gold transition-all duration-500"
+          className="hidden lg:block absolute top-6 left-8 h-px bg-gold transition-all duration-500"
           style={{
             width: `calc(${(activeIndex / (MILESTONE_STAGES.length - 1)) * 100}% - 4rem)`,
           }}
         />
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 relative z-10">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 relative z-10">
           {MILESTONE_STAGES.map((stage, idx) => {
             const isActive = idx === activeIndex;
             const isPast = idx < activeIndex;
@@ -36,10 +36,10 @@ export function MilestoneTimeline() {
                 key={stage.id}
                 type="button"
                 onClick={() => setActiveIndex(idx)}
-                className={`group flex flex-col items-start md:items-center text-left md:text-center p-3 transition-all border md:border-0 ${
+                className={`group flex flex-col items-start lg:items-center text-left lg:text-center p-3 transition-all border lg:border-0 ${
                   isActive
-                    ? "border-gold bg-navy-light/80 md:bg-transparent"
-                    : "border-gold/15 bg-navy/40 md:bg-transparent opacity-80 hover:opacity-100"
+                    ? "border-gold bg-navy-light/80 lg:bg-transparent"
+                    : "border-gold/15 bg-navy/40 lg:bg-transparent opacity-80 hover:opacity-100"
                 }`}
               >
                 <div
@@ -54,7 +54,7 @@ export function MilestoneTimeline() {
                   {stage.stepNumber}
                 </div>
                 <span
-                  className={`mt-3 text-xs tracking-[0.18em] uppercase transition-colors ${
+                  className={`mt-3 text-xs tracking-[0.16em] uppercase transition-colors ${
                     isActive ? "text-gold font-semibold" : "text-ivory/80"
                   }`}
                 >
@@ -88,10 +88,11 @@ export function MilestoneTimeline() {
               <span className="border border-gold/40 bg-navy/85 px-3 py-1 text-[10px] tracking-[0.2em] text-gold uppercase">
                 Stage {current.stepNumber} · {current.ageTag}
               </span>
-              {/* Subtle dial progress ring */}
               <div className="flex items-center gap-2 text-xs text-ivory/90 bg-navy/80 px-3 py-1 border border-gold/25">
                 <span className="h-2 w-2 rounded-full bg-gold" />
-                <span className="tabular-nums">{activeIndex + 1} / 5</span>
+                <span className="tabular-nums">
+                  {activeIndex + 1} / {MILESTONE_STAGES.length}
+                </span>
               </div>
             </div>
           </div>

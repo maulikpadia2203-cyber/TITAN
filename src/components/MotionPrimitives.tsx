@@ -163,35 +163,3 @@ export function AnimatedCounter({
     </span>
   );
 }
-
-export function MagneticHover({
-  children,
-  className = "",
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  const shouldReduce = useReducedMotion();
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
-
-  if (shouldReduce) {
-    return <div className={`inline-block ${className}`}>{children}</div>;
-  }
-
-  return (
-    <motion.div
-      onMouseMove={(e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
-        const y = ((e.clientY - rect.top) / rect.height - 0.5) * 6;
-        setOffset({ x, y });
-      }}
-      onMouseLeave={() => setOffset({ x: 0, y: 0 })}
-      animate={{ x: offset.x, y: offset.y }}
-      transition={{ type: "spring", stiffness: 260, damping: 18 }}
-      className={`inline-block ${className}`}
-    >
-      {children}
-    </motion.div>
-  );
-}

@@ -15,6 +15,7 @@ export type GenderStyle = "Men" | "Women" | "Unisex";
 
 export type MilestoneTag =
   | "College Life"
+  | "Graduation"
   | "First Interview"
   | "First Job"
   | "First Salary"
@@ -71,7 +72,7 @@ export interface QuizAnswers {
   style: string;
   budget: string;
   strap: string;
-  purpose: string;
+  buyingFor: string;
 }
 
 export interface QuizRecommendation {
@@ -88,8 +89,10 @@ export interface StoreBooking {
   customerName: string;
   email: string;
   city: string;
+  storeName: string;
   date: string;
   time: string;
+  collectionPreference: string;
   watchId: string;
   watchName: string;
   message: string;

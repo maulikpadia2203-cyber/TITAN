@@ -14,6 +14,7 @@ import {
   AlertTriangle,
   BarChart3,
   CalendarRange,
+  CheckCircle2,
   Filter,
   Layers,
   ShieldCheck,
@@ -27,6 +28,8 @@ import {
   KPI_FRAMEWORK,
   PLATFORM_STRATEGIES,
   RISK_MANAGEMENT,
+  STRATEGIC_ALTERNATIVES,
+  VERIFIED_TITAN_CONTEXT,
 } from "@/data/campaign";
 import { useApp } from "@/context/AppContext";
 import { AnimatedCounter } from "@/components/MotionPrimitives";
@@ -61,7 +64,7 @@ export default function AnalyticsDashboardPage() {
         <section className="border-b border-gold/25 pb-10">
           <div className="border border-gold bg-gold/10 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <span className="text-xs font-semibold tracking-[0.2em] text-gold uppercase">
-              ILLUSTRATIVE DEMONSTRATION DATA — NOT ACTUAL TITAN PERFORMANCE.
+              ILLUSTRATIVE DEMONSTRATION DATA — NOT ACTUAL TITAN CAMPAIGN RESULTS.
             </span>
             <Link
               href="/about"
@@ -74,21 +77,20 @@ export default function AnalyticsDashboardPage() {
           <div className="mt-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
               <p className="text-xs tracking-[0.26em] text-gold uppercase">
-                MBA DSMM Campaign Measurement Prototype
+                Titan_DSMM_Revised_Report · Strategy & Measurement Dashboard
               </p>
               <h1 className="mt-2 font-serif text-3xl sm:text-5xl text-ivory">
                 THE UPGRADE EDIT — CAMPAIGN PERFORMANCE FRAMEWORK
               </h1>
               <p className="mt-3 max-w-3xl text-sm text-silver leading-relaxed">
-                Strategic media planning, budget allocation, funnel architecture, KPI
-                governance, and risk mitigation framework. Projected metrics below are
-                academic planning estimates and remain strictly separated from live
-                in-browser demonstration events.
+                Grounded in Titan&apos;s FY 2025–26 Annual Report & Q2 FY27 updates.
+                Verified company benchmarks sit alongside our proposed Option A
+                (₹2.4 crore 14-week pilot) assumptions and live browser session telemetry.
               </p>
             </div>
             <div className="border border-gold/30 bg-navy-light/50 px-5 py-3 text-right shrink-0">
               <span className="block text-[10px] tracking-[0.2em] text-silver uppercase">
-                Illustrative Pilot Budget
+                Proposed Pilot Budget (Table 12)
               </span>
               <span className="font-serif text-3xl text-gold tabular-nums">
                 ₹<AnimatedCounter value={2.4} decimals={1} /> Crore
@@ -97,60 +99,136 @@ export default function AnalyticsDashboardPage() {
           </div>
         </section>
 
-        {/* Overview & Target Audience */}
+        {/* Verified Titan FY25-26 Context Cards */}
+        <section>
+          <div className="mb-5">
+            <p className="text-xs tracking-[0.24em] text-gold uppercase">
+              Verified Baseline Context (Titan Annual Report 2025–26)
+            </p>
+            <h2 className="mt-1 font-serif text-3xl text-ivory">
+              Corporate & Watches Division Benchmarks
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {VERIFIED_TITAN_CONTEXT.map((stat) => (
+              <div
+                key={stat.label}
+                className="border border-gold/25 bg-navy-deep p-5"
+              >
+                <span className="block text-[10px] tracking-[0.18em] text-gold uppercase">
+                  {stat.label}
+                </span>
+                <span className="mt-2 block font-serif text-3xl text-ivory tabular-nums">
+                  {stat.value}
+                </span>
+                <p className="mt-2 text-xs text-silver leading-relaxed">{stat.note}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Target Audience Segmentation */}
         <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="border border-gold/25 bg-navy-light/45 p-6">
             <Target className="h-5 w-5 text-gold" />
-            <h2 className="mt-3 font-serif text-2xl text-ivory">Primary Audience</h2>
+            <h2 className="mt-3 font-serif text-2xl text-ivory">Primary Segment</h2>
             <p className="mt-2 text-xs text-gold uppercase tracking-wider">
-              Existing Fastrack & Sonata Loyalists (23–30)
+              First-Jobber Upgraders (Ages 23–30)
             </p>
             <p className="mt-2 text-sm text-silver leading-relaxed">
-              Young Indian working professionals transitioning from college accessories to
-              formal office and milestone analogue timepieces.
+              Existing Fastrack & Sonata buyers in metros and Tier-2/3/4 cities ready
+              for Titan&apos;s ₹5,000–₹25,000+ analogue & automatic upgrade ladder.
             </p>
           </div>
 
           <div className="border border-gold/25 bg-navy-light/45 p-6">
             <Layers className="h-5 w-5 text-gold" />
-            <h2 className="mt-3 font-serif text-2xl text-ivory">Secondary Audience</h2>
+            <h2 className="mt-3 font-serif text-2xl text-ivory">Secondary Segment</h2>
             <p className="mt-2 text-xs text-gold uppercase tracking-wider">
-              Milestone Gift Buyers
+              Milestone Gift-Givers
             </p>
             <p className="mt-2 text-sm text-silver leading-relaxed">
-              First-salary earners gifting parents, families celebrating weddings and
-              convocations, and milestone anniversary buyers.
+              Graduates, first-salary earners thanking parents, promotion celebrants, and
+              wedding or anniversary gift buyers.
             </p>
           </div>
 
           <div className="border border-gold/25 bg-navy-light/45 p-6">
             <BarChart3 className="h-5 w-5 text-gold" />
-            <h2 className="mt-3 font-serif text-2xl text-ivory">Gen Z Pipeline</h2>
+            <h2 className="mt-3 font-serif text-2xl text-ivory">CRM Seeding Engine</h2>
             <p className="mt-2 text-xs text-gold uppercase tracking-wider">
-              Ages 18–25 Engagement Cohort
+              ~49M Encircle Loyalty Base (With Consent)
             </p>
             <p className="mt-2 text-sm text-silver leading-relaxed">
-              Senior college students approaching internships and campus placements—priming
-              aspirational recall ahead of their first job.
+              Consent-documented first-party customer cohorts used to seed efficient
+              look-alike audiences rather than broad untargeted spend.
             </p>
+          </div>
+        </section>
+
+        {/* Strategic Alternatives (Tables 8 & 9) */}
+        <section className="border border-gold/25 bg-navy-deep p-6 sm:p-8">
+          <div className="mb-6">
+            <p className="text-[10px] tracking-[0.22em] text-gold uppercase">
+              Report Section 4.2 · Weighted Strategic Evaluation (Tables 8 & 9)
+            </p>
+            <h2 className="mt-1 font-serif text-3xl text-ivory">
+              Why &lsquo;The Upgrade Edit&rsquo; (Option A) Was Selected
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {STRATEGIC_ALTERNATIVES.map((alt) => (
+              <div
+                key={alt.option}
+                className={`border p-6 flex flex-col justify-between ${
+                  alt.recommended
+                    ? "border-gold bg-navy-light/70"
+                    : "border-gold/20 bg-navy/60 opacity-90"
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 ${
+                        alt.recommended
+                          ? "bg-gold text-navy"
+                          : "border border-gold/30 text-silver"
+                      }`}
+                    >
+                      {alt.recommended ? "Recommended" : "Evaluated"}
+                    </span>
+                    <span className="font-serif text-2xl text-gold tabular-nums">
+                      {alt.weightedScore.toFixed(2)} / 5
+                    </span>
+                  </div>
+                  <h3 className="mt-3 font-serif text-2xl text-ivory">{alt.option}</h3>
+                  <p className="mt-2 text-xs text-silver leading-relaxed">{alt.scope}</p>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-gold/15 text-xs space-y-1">
+                  <p className="text-gold-light">Illustrative Budget: {alt.budget}</p>
+                  <p className="text-silver/85">{alt.rationale}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
 
         {/* Budget Allocation Doughnut Chart + Conversion Funnel */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Doughnut Chart */}
           <div className="lg:col-span-6 border border-gold/25 bg-navy-deep p-6 sm:p-8">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-[10px] tracking-[0.22em] text-gold uppercase">
-                  Illustrative Budget Plan · Group Estimates
+                  Report Table 12 · Illustrative Pilot Budget
                 </p>
                 <h2 className="mt-1 font-serif text-3xl text-ivory">
                   ₹2.4 Crore Media & Activation Split
                 </h2>
               </div>
               <span className="border border-gold/30 px-2.5 py-1 text-[10px] text-silver uppercase">
-                Planning Est.
+                Authors&apos; Est.
               </span>
             </div>
 
@@ -212,21 +290,20 @@ export default function AnalyticsDashboardPage() {
             </div>
 
             <p className="mt-4 text-[11px] text-silver/75 italic">
-              Disclaimer: All ₹2.4 crore allocations are MBA group planning estimates for
-              academic demonstration only—not actual Titan Company Limited budgets.
+              Note: ₹96 lakh paid media covers Instagram & YouTube. Search ads require
+              explicit reallocation; ₹12 lakh covers analytics, listening & contingency.
             </p>
           </div>
 
-          {/* Interactive 7-Stage Conversion Funnel */}
           <div className="lg:col-span-6 border border-gold/25 bg-navy-deep p-6 sm:p-8 flex flex-col justify-between">
             <div>
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-[10px] tracking-[0.22em] text-gold uppercase">
-                    Interactive Conversion Funnel · Illustrative
+                    Success Logic · Attention → Intent → Sales → Loyalty
                   </p>
                   <h2 className="mt-1 font-serif text-3xl text-ivory">
-                    Reach to Loyalty Pipeline
+                    Interactive Conversion Funnel
                   </h2>
                 </div>
                 <Filter className="h-5 w-5 text-gold" />
@@ -275,9 +352,39 @@ export default function AnalyticsDashboardPage() {
               </p>
               <p className="mt-1 text-sm text-ivory">{activeFunnel.description}</p>
               <p className="mt-1 text-xs text-silver tabular-nums">
-                Illustrative Benchmark Volume: {activeFunnel.illustrativeCount} (
-                {activeFunnel.rate})
+                Target / Reference: {activeFunnel.illustrativeCount} ({activeFunnel.rate})
               </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Conversion Tracking Methodology (Report Section 5.5.1) */}
+        <section className="border border-gold/25 bg-navy-light/40 p-6 sm:p-8">
+          <p className="text-xs tracking-[0.24em] text-gold uppercase">
+            Report Section 5.5.1 · Measurement & Attribution Protocol
+          </p>
+          <h2 className="mt-1 font-serif text-3xl text-ivory">
+            Conversion Tracking Methodology
+          </h2>
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-5 text-xs text-silver leading-relaxed">
+            <div className="border border-gold/20 bg-navy-deep p-5">
+              <CheckCircle2 className="h-4 w-4 text-gold mb-2" />
+              <p className="font-semibold text-ivory mb-1">UTM & Consent-Based Events</p>
+              Use tagged campaign links and consent-based event tracking for product
+              views, quiz completions, clicks, and store-visit bookings.
+            </div>
+            <div className="border border-gold/20 bg-navy-deep p-5">
+              <CheckCircle2 className="h-4 w-4 text-gold mb-2" />
+              <p className="font-semibold text-ivory mb-1">Online–Offline Deduplication</p>
+              Match attributed purchases only where permitted, deduplicating website
+              sessions against redeemed in-store booking codes.
+            </div>
+            <div className="border border-gold/20 bg-navy-deep p-5">
+              <CheckCircle2 className="h-4 w-4 text-gold mb-2" />
+              <p className="font-semibold text-ivory mb-1">Exposed vs. Control Lift</p>
+              Evaluate cross-brand uplift using pre-specified control groups, reporting
+              sample size, Phase 1 baseline, and CPA guardrail (paid media + creator cost
+              only).
             </div>
           </div>
         </section>
@@ -288,15 +395,14 @@ export default function AnalyticsDashboardPage() {
             <div>
               <div className="inline-flex items-center gap-2 text-[10px] tracking-[0.22em] text-gold uppercase">
                 <Activity className="h-3.5 w-3.5" />
-                Live Local Demonstration Event Log (Separated from Illustrative Projections)
+                Live Local Demonstration Event Log (Separated from Report Targets)
               </div>
               <h2 className="mt-2 font-serif text-3xl text-ivory">
                 Your Interactive Session Telemetry
               </h2>
               <p className="mt-1 text-xs text-silver">
-                Records actual actions you perform in this browser prototype—product views,
-                quiz completions, wishlist additions, comparisons, UTM query parameters, and
-                local store bookings.
+                Records actual interactions performed in this browser prototype—kept
+                strictly distinct from the illustrative targets above.
               </p>
               {(utmAttribution.utmSource || utmAttribution.utmCampaign) && (
                 <p className="mt-2 inline-block border border-gold/35 bg-navy-deep px-3 py-1 text-[11px] text-gold">
@@ -362,8 +468,8 @@ export default function AnalyticsDashboardPage() {
             {demoEvents.length === 0 ? (
               <p className="text-xs text-silver/75 text-center py-6">
                 No interactions logged yet. Browse watches, complete the Watch Finder quiz,
-                save a watch to Wishlist, or submit a Demo Store Booking to see live local
-                telemetry appear here.
+                save a watch to Wishlist, or submit a Simulated Store Booking to see live
+                local telemetry appear here.
               </p>
             ) : (
               <ul className="divide-y divide-gold/10 text-xs">
@@ -396,12 +502,12 @@ export default function AnalyticsDashboardPage() {
           </div>
         </section>
 
-        {/* Interactive Gantt-Style Roadmap (January 2027 Illustrative Pilot) */}
+        {/* Interactive Gantt-Style Roadmap (Table 11) */}
         <section className="border border-gold/25 bg-navy-deep p-6 sm:p-8">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
             <div>
               <p className="text-[10px] tracking-[0.22em] text-gold uppercase">
-                Illustrative Pilot Timeline · January 2027 Launch Window
+                Report Table 11 · 14-Week Pilot Starting January 2027
               </p>
               <h2 className="mt-1 font-serif text-3xl text-ivory flex items-center gap-2.5">
                 <CalendarRange className="h-6 w-6 text-gold" />
@@ -460,14 +566,14 @@ export default function AnalyticsDashboardPage() {
           </div>
         </section>
 
-        {/* 12-Metric KPI Framework */}
+        {/* Report Table 13 KPI Framework */}
         <section>
           <div className="mb-6">
             <p className="text-xs tracking-[0.24em] text-gold uppercase">
-              ILLUSTRATIVE DEMONSTRATION DATA — NOT ACTUAL TITAN PERFORMANCE
+              Report Table 13 · Calibrated Against Phase 1 Baseline
             </p>
             <h2 className="mt-1 font-serif text-3xl text-ivory">
-              12-Metric Campaign KPI Framework
+              11-Metric Campaign KPI Dashboard
             </h2>
           </div>
 
@@ -494,7 +600,7 @@ export default function AnalyticsDashboardPage() {
           </div>
         </section>
 
-        {/* Platform Strategy (9 Cards) */}
+        {/* Platform Strategy */}
         <section>
           <div className="mb-6">
             <p className="text-xs tracking-[0.24em] text-gold uppercase">
@@ -526,15 +632,15 @@ export default function AnalyticsDashboardPage() {
           </div>
         </section>
 
-        {/* Risk Management (8 Cards) */}
+        {/* Risk Management */}
         <section>
           <div className="mb-6">
             <p className="text-xs tracking-[0.24em] text-gold uppercase">
-              Governance & Brand Stewardship
+              Report Section 5.6 · Governance & Brand Stewardship
             </p>
             <h2 className="mt-1 font-serif text-3xl text-ivory flex items-center gap-2.5">
               <ShieldCheck className="h-6 w-6 text-gold" />
-              Risk Management Matrix
+              Risk Management & Escalation Matrix
             </h2>
           </div>
 

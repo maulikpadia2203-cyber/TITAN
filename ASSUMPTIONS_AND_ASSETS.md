@@ -1,47 +1,38 @@
 # Asset Source Documentation & Illustrative Data Assumptions
 
-## 1. Visual Assets (`public/images/`)
+## 1. Primary Source Documents Integrated
+1. `Titan_DSMM_Revised_Report.docx` — Primary source for verified FY 2025–26 & Q2 FY27 corporate metrics, competitive benchmarking (IDC & Counterpoint smartwatch trends vs. analogue growth), Option A/B/C strategic alternatives (`4.15` vs `4.00` vs `3.65`), 4 content pillars (*Milestone Stories*, *Behind the Dial*, *#MyFirstTitan*, *Find Your Fit*), 25s storyboard script, Mon–Sun weekly content calendar, Table 12 ₹2.4 Cr budget split, Table 13 11 KPIs, Section 5.6 risks (including 2020 Ekatvam protocol), and academic references.
+2. `PROJECT WORK GUIDELINES - DSMM.pdf` — Academic evaluation criteria and MBA-II Semester III rubric alignment.
+3. `Titan Dsmm Case Study.docx` & `The Upgrade Edit Titan Digital Marketing Proposal.pdf` — Supporting background references.
+
+---
+
+## 2. Visual Assets (`public/images/`)
 All 10 images used across the website were locally generated conceptual assets stored under `public/images/`:
+- `hero-watch.jpg`
+- `story-evolution.jpg`
+- `watch-edge-midnight.jpg`
+- `watch-raga-gold.jpg`
+- `watch-maritime-steel.jpg`
+- `watch-regalia-ivory.jpg`
+- `watch-mechanical-skeleton.jpg`
+- `watch-karishma-mesh.jpg`
+- `craftsmanship-macro.jpg`
+- `gifting-box.jpg`
 
-| File | Usage | Provenance |
-|---|---|---|
-| `hero-watch.jpg` | Homepage Hero, Campaign Poster, Storyboard Scene 5, Titan Edge Signature Slate | AI-generated conceptual luxury horology photography |
-| `story-evolution.jpg` | Emotional Story Split, Storyboard Scene 3, Instagram Reel Mockup, Titan Neo Corporate Navy | AI-generated conceptual lifestyle photography |
-| `watch-edge-midnight.jpg` | Titan Edge Midnight Edit, Sample UGC Post 3 | AI-generated conceptual studio watch photography |
-| `watch-raga-gold.jpg` | Titan Raga Champagne Aura, Wedding Gifting | AI-generated conceptual studio watch photography |
-| `watch-maritime-steel.jpg` | Titan Maritime Navigator | AI-generated conceptual studio watch photography |
-| `watch-regalia-ivory.jpg` | Titan Regalia Sovereign Ivory, Milestone Stage 2 | AI-generated conceptual studio watch photography |
-| `watch-mechanical-skeleton.jpg` | Titan Mechanical Heritage | AI-generated conceptual studio watch photography |
-| `watch-karishma-mesh.jpg` | Titan Karishma Workwear Mesh, Milestone Stage 1 | AI-generated conceptual studio watch photography |
-| `craftsmanship-macro.jpg` | Craftsmanship Section & Page, YouTube Shorts Mockup, Storyboard Scene 6 | AI-generated conceptual macro horology photography |
-| `gifting-box.jpg` | Milestone Gifting Hero, Final Conversion Banner, Sample UGC Post 2 | AI-generated conceptual gifting photography |
-
-**Note:** None of the images above are claimed to be official Titan Company Limited product photographs or existing advertisements.
+None of these conceptual assets are presented as official Titan Company Limited product photographs or existing advertisements.
 
 ---
 
-## 2. Verified Official Context vs. Illustrative Demonstration Data
+## 3. Verified Facts vs. Illustrative Demonstration Data
 
-### Verified Public Facts Referenced
-- Titan Company Limited origins (1984 Tata–TIDCO joint venture, Xerxes Desai, Hosur Tamil Nadu watchmaking campus).
-- Genuine Titan watch collection names: **Edge** (launched 2002, ultra-slim architecture), **Raga** (launched 1992, jewellery-watch line), **Maritime**, **Regalia**, **Karishma / Workwear**, **Mechanical / Automata**, and **Neo**.
-- Official Titan India URLs (`https://www.titan.co.in` and `https://www.titan.co.in/extras-storelocator/storelocator`).
+### Verified Public & Report Facts Used
+- **Corporate & Watches Scale (FY 2025–26):** ₹78,089 crore standalone total income; ₹5,267 crore watches total income (+14.5% YoY; ~30% YoY in Q2 FY27 with early-30s% analogue growth); 3,603 stores across 440+ towns; 11 manufacturing/assembly facilities; ~49 million Encircle members; ~₹15,000 crore omni sales (>50% growth); 25–30% digitally assisted walk-ins.
+- **Market Context:** IDC 2025 India smartwatch shipments -17.6%; Counterpoint Q4 2025 Titan smartwatch volume -14%; Titan Stellar Wandering Hours ~18 months engineering refinement.
+- **Authentic Collection Names & Official Links:** `Titan Edge`, `Titan Automatic`, `Titan Neo`, `Titan Raga`, `Titan Maritime`, `Titan Regalia`, `Titan Karishma` (`https://www.titan.co.in`).
 
-### Illustrative Demonstration Data (Explicitly Labelled Across UI)
-1. **Product SKUs & Pricing:** Individual product model names, case dimensions, water-resistance ratings, and INR prices (`₹4,295` to `₹28,500`) are illustrative conceptual demonstration SKUs created to power the e-commerce filters, comparison matrix, and scoring quiz without inventing verified official SKU specs.
-2. **Campaign Budget (`₹2.4 Crore`):** The 40% / 30% / 15% / 10% / 5% media & activation split is a group MBA planning estimate.
-3. **Conversion Funnel & KPI Targets:** Reach (`8.5M`), engagement (`5.0%`), website visits (`126K`), store bookings (`6,300`), purchases (`2,205`), and cross-brand uplift (`+12%–18%`) are illustrative projections.
-4. **Pilot Roadmap:** Scheduled around an illustrative January 2027 pilot window (Phases 0–4).
-5. **Social UGC & Storyboard:** Sample `#TheUpgradeEdit` posts and the 25-second storyboard carry the explicit disclosure: *PROPOSED GROUP CREATIVE – NOT AN EXISTING TITAN ADVERTISEMENT.*
-6. **Live Local Telemetry:** Kept strictly separate in browser `localStorage` to demonstrate real-time UTM and interaction tracking during presentation.
-
----
-
-## 3. Missing Workspace Source Material
-The following documents mentioned in the project prompt were not present in the workspace:
-- `Titan Dsmm Case Study.docx`
-- `PROJECT WORK GUIDELINES – DSMM.pdf`
-- `Titan presentation master prompt`
-- `The Upgrade Edit campaign strategy`
-
-Accordingly, the application implements all requirements directly from the Master Development Prompt and documents these missing local source files transparently on `/about`.
+### Illustrative Demonstration Data (Explicitly Labelled)
+1. **Product SKUs, Specifications & Sample Prices (`₹4,295`–`₹28,500`):** Conceptual demonstration pieces to support interactive filtering, scoring, and comparison without fabricating verified SKU specs or customer reviews.
+2. **₹2.4 Crore Campaign Pilot Budget & Targets:** Authors' illustrative planning assumptions from Table 12 & Table 13 of `Titan_DSMM_Revised_Report.docx`, not actual Titan performance.
+3. **Demo Stores & Bookings:** Demonstration store names per city stored strictly in browser `localStorage` without transmitting data externally.
+4. **Social Hub & Storyboard:** Labelled as *PROPOSED GROUP CREATIVE* with zero fabricated engagement numbers or fake customer testimonials.

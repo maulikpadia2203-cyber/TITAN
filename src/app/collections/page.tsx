@@ -5,10 +5,10 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, GitCompare, X } from "lucide-react";
 import {
+  COLLECTION_OPTIONS,
   DIAL_OPTIONS,
   PRICE_RANGES,
   STRAP_OPTIONS,
-  STYLE_OPTIONS,
   WATCH_CATEGORIES,
   WATCH_PRODUCTS,
 } from "@/data/watches";
@@ -21,10 +21,10 @@ function CollectionsContent() {
   const initialCat = searchParams.get("category") || "All";
 
   const [search, setSearch] = useState(initialQuery);
+  const [collection, setCollection] = useState<string>("All");
   const [category, setCategory] = useState<string>(initialCat);
   const [priceLabel, setPriceLabel] = useState<string>("All Budgets");
-  const [gender, setGender] = useState<string>("All");
-  const [stylePref, setStylePref] = useState<string>("All");
+  const [styleFilter, setStyleFilter] = useState<string>("All");
   const [strap, setStrap] = useState<string>("All");
   const [dial, setDial] = useState<string>("All");
   const [sortBy, setSortBy] = useState<string>("featured");
@@ -40,9 +40,9 @@ function CollectionsContent() {
       PRICE_RANGES.find((p) => p.label === priceLabel) || PRICE_RANGES[0];
 
     const list = WATCH_PRODUCTS.filter((w) => {
+      if (collection !== "All" && w.collectionName !== collection) return false;
       if (category !== "All" && w.category !== category) return false;
-      if (gender !== "All" && w.gender !== gender) return false;
-      if (stylePref !== "All" && w.style !== stylePref) return false;
+      if (styleFilter !== "All" && w.style !== styleFilter) return false;
       if (strap !== "All" && w.strapType !== strap) return false;
       if (dial !== "All" && w.dialColour !== dial) return false;
       if (w.priceInr < priceObj.min || w.priceInr > priceObj.max) return false;
@@ -65,14 +65,14 @@ function CollectionsContent() {
       return [...list].sort((a, b) => a.name.localeCompare(b.name));
     }
     return list;
-  }, [category, priceLabel, gender, stylePref, strap, dial, search, sortBy]);
+  }, [collection, category, priceLabel, styleFilter, strap, dial, search, sortBy]);
 
   const resetFilters = () => {
     setSearch("");
+    setCollection("All");
     setCategory("All");
     setPriceLabel("All Budgets");
-    setGender("All");
-    setStylePref("All");
+    setStyleFilter("All");
     setStrap("All");
     setDial("All");
     setSortBy("featured");
@@ -91,9 +91,9 @@ function CollectionsContent() {
               Watch Collections
             </h1>
             <p className="mt-3 max-w-2xl text-sm text-silver leading-relaxed">
-              Explore timepieces across Titan&apos;s verified collections—Edge, Raga,
-              Maritime, Regalia, Karishma, Mechanical, and Neo. Demonstration prices and
-              conceptual SKUs are clearly labelled.
+              Explore timepieces across Titan Edge, Titan Automatic, Titan Neo, Titan
+              Raga, Titan Maritime, Regalia, and Karishma. Demonstration products and
+              sample prices are clearly labelled.
             </p>
           </div>
 
@@ -108,8 +108,29 @@ function CollectionsContent() {
           )}
         </div>
 
+        {/* Collection Quick Pills */}
+        <div className="mt-6 flex flex-wrap gap-2">
+          {COLLECTION_OPTIONS.map((col) => {
+            const active = collection === col;
+            return (
+              <button
+                key={col}
+                type="button"
+                onClick={() => setCollection(col)}
+                className={`px-3.5 py-1.5 text-xs tracking-[0.14em] uppercase border transition-all ${
+                  active
+                    ? "border-gold bg-gold text-navy font-semibold"
+                    : "border-gold/25 bg-navy-light/40 text-ivory hover:border-gold"
+                }`}
+              >
+                {col}
+              </button>
+            );
+          })}
+        </div>
+
         {/* Search & Filter Panel */}
-        <div className="mt-8 border border-gold/25 bg-navy-light/45 p-5 sm:p-6 space-y-5">
+        <div className="mt-5 border border-gold/25 bg-navy-light/45 p-5 sm:p-6 space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
             <div className="md:col-span-6 relative">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gold" />
@@ -151,7 +172,7 @@ function CollectionsContent() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 pt-4 border-t border-gold/15">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-4 border-t border-gold/15">
             <div>
               <label className="block text-[10px] tracking-[0.18em] text-gold uppercase mb-1.5">
                 Category
@@ -188,35 +209,20 @@ function CollectionsContent() {
 
             <div>
               <label className="block text-[10px] tracking-[0.18em] text-gold uppercase mb-1.5">
-                Gender / Fit
-              </label>
-              <select
-                value={gender}
-                onChange={(e) => setGender(e.target.value)}
-                className="w-full border border-gold/25 bg-navy-deep px-3 py-2 text-xs text-ivory focus:border-gold focus:outline-none"
-              >
-                {["All", "Men", "Women", "Unisex"].map((g) => (
-                  <option key={g} value={g}>
-                    {g}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-[10px] tracking-[0.18em] text-gold uppercase mb-1.5">
                 Style
               </label>
               <select
-                value={stylePref}
-                onChange={(e) => setStylePref(e.target.value)}
+                value={styleFilter}
+                onChange={(e) => setStyleFilter(e.target.value)}
                 className="w-full border border-gold/25 bg-navy-deep px-3 py-2 text-xs text-ivory focus:border-gold focus:outline-none"
               >
-                {STYLE_OPTIONS.map((st) => (
-                  <option key={st} value={st}>
-                    {st}
-                  </option>
-                ))}
+                {["All", "Classic", "Minimalist", "Corporate", "Luxury", "Contemporary"].map(
+                  (s) => (
+                    <option key={s} value={s}>
+                      {s}
+                    </option>
+                  )
+                )}
               </select>
             </div>
 
@@ -264,7 +270,7 @@ function CollectionsContent() {
               No Timepieces Match Current Filters
             </h2>
             <p className="mt-2 text-sm text-silver">
-              Try widening your strap, dial, or price bracket selections.
+              Try widening your collection, strap, dial, or price bracket selections.
             </p>
             <button
               type="button"

@@ -24,7 +24,7 @@ const INITIAL_ANSWERS: QuizAnswers = {
   style: "",
   budget: "",
   strap: "",
-  purpose: "",
+  buyingFor: "",
 };
 
 export default function FindYourWatchPage() {
@@ -40,7 +40,7 @@ export default function FindYourWatchPage() {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<QuizAnswers>(quizAnswers || INITIAL_ANSWERS);
   const [completed, setCompleted] = useState<boolean>(
-    Boolean(quizAnswers && quizAnswers.purpose)
+    Boolean(quizAnswers && quizAnswers.buyingFor)
   );
 
   const currentQuestion = QUIZ_QUESTIONS[step];
@@ -175,7 +175,7 @@ export default function FindYourWatchPage() {
                 <p className="mt-1 text-sm text-ivory">
                   <strong className="text-gold">{answers.milestone}</strong> · Currently:{" "}
                   {answers.currentWatch} · {answers.style} · {answers.budget} ·{" "}
-                  {answers.strap} · {answers.purpose}
+                  {answers.strap} · {answers.buyingFor}
                 </p>
               </div>
               <button

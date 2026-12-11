@@ -59,7 +59,12 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/craftsmanship" className="hover:text-gold transition-colors">
-                  Watchmaking & Craftsmanship
+                  Behind the Dial & Craftsmanship
+                </Link>
+              </li>
+              <li>
+                <Link href="/social-hub" className="hover:text-gold transition-colors">
+                  Social Media Campaign Hub
                 </Link>
               </li>
             </ul>

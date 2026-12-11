@@ -63,8 +63,8 @@ export const WATCH_PRODUCTS: WatchProduct[] = [
     description:
       "Honouring Titan Raga's 1992 heritage as India's signature jewellery-watch sub-brand, this demonstration edition blends a pearlescent warm ivory dial with sculpted champagne-gold metallic links.",
     upgradeNarrative:
-      "An unforgettable first-salary gift for a sister, partner, or self—celebrating grace that moves effortlessly from boardrooms to evening receptions.",
-    suitableOccasions: ["First Salary", "Wedding", "Birthday", "Anniversary", "Personal Achievement"],
+      "An unforgettable first-salary or graduation gift for a sister, partner, or self—celebrating grace from boardrooms to evening receptions.",
+    suitableOccasions: ["Graduation", "First Salary", "Wedding", "Birthday", "Anniversary", "Personal Achievement"],
     purposes: ["Gifting", "Special Occasions", "Premium Lifestyle"],
     officialUrl: "https://www.titan.co.in/shop/raga",
     verifiedCollectionNotes:
@@ -102,8 +102,8 @@ export const WATCH_PRODUCTS: WatchProduct[] = [
     description:
       "Drawing on the verified Titan Maritime collection's seafaring detailing and brushed stainless-steel craft, this multifunction chronograph balances crisp silver sub-dials with rose-gold tipped hands.",
     upgradeNarrative:
-      "The quintessential First Job & First Salary milestone upgrade for young professionals graduating from rugged campus watches to structured precision.",
-    suitableOccasions: ["First Job", "First Salary", "Promotion", "Personal Upgrade"],
+      "The quintessential First Job & First Salary milestone upgrade for young professionals graduating from campus watches to structured precision.",
+    suitableOccasions: ["Graduation", "First Job", "First Salary", "Promotion", "Personal Upgrade"],
     purposes: ["Office Wear", "Everyday Wear", "Premium Lifestyle"],
     officialUrl: "https://www.titan.co.in/shop/maritime",
     verifiedCollectionNotes:
@@ -142,7 +142,7 @@ export const WATCH_PRODUCTS: WatchProduct[] = [
       "Modelled after Titan Regalia's signature formal aesthetic, featuring an ivory sunray dial, applied gold Roman numerals, and a balanced two-tone champagne-gold and brushed steel bracelet.",
     upgradeNarrative:
       "Crafted for high-stakes interviews, client presentations, and milestone family celebrations where understated authority speaks loudest.",
-    suitableOccasions: ["First Interview", "Promotion", "Wedding", "Anniversary", "Birthday"],
+    suitableOccasions: ["Graduation", "First Interview", "Promotion", "Wedding", "Anniversary", "Birthday"],
     purposes: ["Office Wear", "Special Occasions", "Gifting"],
     officialUrl: "https://www.titan.co.in/shop/regalia",
     verifiedCollectionNotes:
@@ -160,8 +160,8 @@ export const WATCH_PRODUCTS: WatchProduct[] = [
   {
     id: "mechanical-automata-skeleton",
     slug: "titan-mechanical-automata-skeleton",
-    name: "Titan Mechanical Heritage",
-    collectionName: "Titan Mechanical",
+    name: "Titan Automatic Heritage",
+    collectionName: "Titan Automatic",
     subtitle: "Open-Heart Skeleton Automatic",
     priceInr: 24995,
     priceLabel: "Illustrative Demo Price",
@@ -178,21 +178,21 @@ export const WATCH_PRODUCTS: WatchProduct[] = [
       "/images/hero-watch.jpg",
     ],
     description:
-      "Celebrating Titan's Mechanical & Automata craftsmanship assembled with precision horological care, exposing an intricate champagne-gold gear train and balance wheel paired with a rich cognac leather strap.",
+      "Celebrating Titan Automatic and Stellar mechanical craftsmanship (such as Titan Stellar Wandering Hours, refined over ~18 months of engineering), exposing an intricate champagne-gold gear train and balance wheel paired with a rich cognac leather strap.",
     upgradeNarrative:
-      "For the milestone that deserves an heirloom—marking a major promotion, entrepreneurial launch, or a milestone wedding gift.",
+      "For the milestone that deserves an heirloom—marking a major promotion, entrepreneurial launch, or a milestone wedding gift in Titan's ₹5,000–₹25,000+ upgrade ladder.",
     suitableOccasions: ["Promotion", "Wedding", "Personal Achievement", "Personal Upgrade"],
     purposes: ["Special Occasions", "Premium Lifestyle", "Gifting"],
-    officialUrl: "https://www.titan.co.in/shop/mechanical",
+    officialUrl: "https://www.titan.co.in/shop/automatic",
     verifiedCollectionNotes:
-      "Titan Mechanical & Automata are authentic Titan mechanical lines celebrating exposed gear trains and precision assembly.",
+      "Titan Automatic, Mechanical & Stellar are authentic Titan mechanical lines cited in Titan's FY 2025–26 Annual Report for in-house engineering and premiumisation.",
     specifications: {
       movement: "Self-Winding Mechanical Automatic (Illustrative Spec)",
       caseDimension: "Approx. 42 mm Exhibition Caseback (Illustrative Spec)",
       crystal: "Sapphire-Coated Mineral Glass",
       strapMaterial: "Hand-Stitched Cognac Leather",
       waterResistance: "50 m water resistance (Illustrative)",
-      collectionOrigin: "Titan Mechanical — Hosur Assembly Tradition",
+      collectionOrigin: "Titan Automatic — Hosur Precision Assembly",
     },
     featured: true,
   },
@@ -219,8 +219,8 @@ export const WATCH_PRODUCTS: WatchProduct[] = [
     description:
       "Reflecting Titan Karishma & Workwear's reputation as a dependable, accessible entry point into refined office wear—combining a clean sunray silver-slate dial with a breathable Milanese steel mesh strap.",
     upgradeNarrative:
-      "The effortless bridge from college casuals to your very first interview and daily office rhythm—polished, lightweight, and under ₹5,000.",
-    suitableOccasions: ["College Life", "First Interview", "First Job", "Birthday"],
+      "The effortless bridge from college casuals and graduation into your very first interview and daily office rhythm—polished, lightweight, and under ₹5,000.",
+    suitableOccasions: ["College Life", "Graduation", "First Interview", "First Job", "Birthday"],
     purposes: ["Everyday Wear", "Office Wear", "Gifting"],
     officialUrl: "https://www.titan.co.in/shop/karishma",
     verifiedCollectionNotes:
@@ -297,7 +297,7 @@ export const WATCH_PRODUCTS: WatchProduct[] = [
       "Inspired by the Titan Neo range for ambitious young Indian professionals—balancing crisp corporate proportions, a midnight navy dial, and timeless warm metallic highlights.",
     upgradeNarrative:
       "Designed for the pivotal First Job & First Salary moment: substantial enough for executive meetings, versatile enough for weekend dinners.",
-    suitableOccasions: ["First Interview", "First Job", "First Salary", "Birthday"],
+    suitableOccasions: ["Graduation", "First Interview", "First Job", "First Salary", "Birthday"],
     purposes: ["Office Wear", "Everyday Wear", "Gifting"],
     officialUrl: "https://www.titan.co.in/shop/neo",
     verifiedCollectionNotes:
@@ -322,16 +322,18 @@ export const WATCH_CATEGORIES = [
   "Milestone Gifting",
 ] as const;
 
-export const STRAP_OPTIONS = ["All", "Leather", "Stainless Steel", "Mesh", "Ceramic & Steel"] as const;
-
-export const STYLE_OPTIONS = [
+export const COLLECTION_OPTIONS = [
   "All",
-  "Classic",
-  "Minimalist",
-  "Corporate",
-  "Luxury",
-  "Contemporary",
+  "Titan Edge",
+  "Titan Automatic",
+  "Titan Neo",
+  "Titan Raga",
+  "Titan Maritime",
+  "Titan Regalia",
+  "Titan Karishma",
 ] as const;
+
+export const STRAP_OPTIONS = ["All", "Leather", "Stainless Steel", "Mesh", "Ceramic & Steel"] as const;
 
 export const DIAL_OPTIONS = [
   "All",
